@@ -1,14 +1,29 @@
+import os
+
+from pathlib import Path
+
 from langchain.agents import create_agent
-from langchain_openai import ChatOpenAI
+from langchain_mistralai import ChatMistralAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from tools import web_search , scrape_url 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
-load_dotenv()
+project_root = Path(__file__).resolve().parent
+dotenv_path = project_root / ".env"
+if not dotenv_path.exists():
+    dotenv_path = Path(find_dotenv(usecwd=True)) if find_dotenv(usecwd=True) else dotenv_path
+load_dotenv(dotenv_path)
 
-#model setup 
-llm = ChatOpenAI(model = "gpt-4o-mini",temperature=0)
+mistral_api_key = os.getenv("MISTRALAI_API_KEY")
+
+
+# model setup 
+llm = ChatMistralAI(
+    model="mistral-small-latest",
+    temperature=0,
+    api_key=mistral_api_key,
+)
 
 
 #1st agent 
