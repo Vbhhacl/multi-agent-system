@@ -1,7 +1,8 @@
-# Multi-Agent AI Research System
+# ResearchMind · Multi-Agent AI Research System
 
 > **Four specialized AI agents collaborate — searching, scraping, writing, and critiquing — to deliver a polished research report on any topic.**
 
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?logo=streamlit)](https://multi-agent-system-qucmmd9hxm574nzstkpdg9.streamlit.app/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![LangChain](https://img.shields.io/badge/langchain-0.2%2B-orange)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red)
@@ -83,6 +84,24 @@ The system is built with **LangChain**, uses **Mistral Small** as its LLM backbo
 
 ---
 
+## 📁 Project Structure
+
+```
+researchmind/
+│
+├── agents.py           # LangChain agents (search, reader) and chains (writer, critic)
+├── app.py              # Streamlit web UI with custom dark theme
+├── pipeline.py         # CLI pipeline that orchestrates the full research workflow
+├── tools.py            # LangChain tools: Tavily search + BeautifulSoup scraping
+├── requirements.txt    # Python dependencies
+├── .env                # Environment variables (create this, git-ignored)
+├── .gitignore          # Git ignore rules
+├── images/             # Demo assets (screenshots, GIFs)
+└── README.md           # This file
+```
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -124,6 +143,7 @@ streamlit run app.py
 
 Then open the URL shown in your terminal (usually `http://localhost:8501`), enter a topic, and click **Run Research Pipeline**.
 > If you change or add `.env`, restart Streamlit so the new environment variables are loaded.
+
 #### ⌨️ Command-Line Interface
 
 ```bash
@@ -134,24 +154,7 @@ You'll be prompted to enter a research topic. The pipeline will execute step-by-
 
 ---
 
-## 📁 Project Structure
-
-```
-researchmind/
-│
-├── agents.py           # LangChain agents (search, reader) and chains (writer, critic)
-├── app.py              # Streamlit web UI with custom dark theme
-├── pipeline.py         # CLI pipeline that orchestrates the full research workflow
-├── tools.py            # LangChain tools: Tavily search + BeautifulSoup scraping
-├── requirements.txt    # Python dependencies
-├── .env                # Environment variables (create this, git-ignored)
-├── .gitignore          # Git ignore rules
-└── README.md           # This file
-```
-
----
-
-## 🛠️ Tools & Dependencies
+## 🛠️ Tech Stack
 
 | Library | Purpose |
 |---|---|
@@ -166,19 +169,6 @@ researchmind/
 | [tenacity](https://github.com/jd/tenacity) | Retry logic for robustness |
 | [Pydantic](https://docs.pydantic.dev/) | Typing and validation |
 | [aiohttp](https://docs.aiohttp.org/) | Async HTTP support |
-
----
-
-## 🎨 UI Theme
-
-The Streamlit UI features a custom dark theme with:
-
-- **Dark space-like background** with radial gradient accents
-- **Syne** (headings), **DM Sans** (body), and **DM Mono** (labels/code) typography
-- **Orange gradient accent** (#ff8c32 → #ff5a1a)
-- Animated **pipeline step cards** with waiting → running → done states
-- **Expander panels** for raw search/scraped data
-- Clean **report and feedback panels**
 
 ---
 
@@ -199,9 +189,20 @@ llm = ChatMistralAI(model="mistral-small-latest", temperature=0)
 
 ---
 
-## 🤝 Contributing
+## 🎨 UI Theme
 
-### Ideas for Enhancement
+The Streamlit UI features a custom dark theme with:
+
+- **Dark space-like background** with radial gradient accents
+- **Syne** (headings), **DM Sans** (body), and **DM Mono** (labels/code) typography
+- **Orange gradient accent** (#ff8c32 → #ff5a1a)
+- Animated **pipeline step cards** with waiting → running → done states
+- **Expander panels** for raw search/scraped data
+- Clean **report and feedback panels**
+
+---
+
+## 🔮 Future Improvements
 
 - [ ] Add support for multiple LLM providers (Anthropic, Gemini, etc.)
 - [ ] Implement RAG (Retrieval-Augmented Generation) with vector storage
@@ -227,5 +228,4 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 - [Streamlit](https://streamlit.io/) for making beautiful data apps easy
 
 ---
-
 
