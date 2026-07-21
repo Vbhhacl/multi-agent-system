@@ -213,12 +213,6 @@ The Streamlit UI features a custom dark theme with:
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 🙏 Acknowledgements
 
 - [LangChain](https://github.com/langchain-ai/langchain) for the incredible agent framework
