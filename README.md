@@ -2,7 +2,6 @@
 
 > **Four specialized AI agents collaborate — searching, scraping, writing, and critiquing — to deliver a polished research report on any topic.**
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?logo=streamlit)](https://multi-agent-system-qucmmd9hxm574nzstkpdg9.streamlit.app/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![LangChain](https://img.shields.io/badge/langchain-0.2%2B-orange)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red)
