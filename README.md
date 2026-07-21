@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![LangChain](https://img.shields.io/badge/langchain-0.2%2B-orange)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red)
-![OpenAI](https://img.shields.io/badge/openai-gpt--4o--mini-green)
+![Mistral AI](https://img.shields.io/badge/mistral--ai-mistral--small-blue)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ---
@@ -19,7 +19,7 @@ ResearchMind is an end-to-end **multi-agent research pipeline** that automates t
 3. **Writer Chain** — Synthesises search + scraped data into a structured, professional report.
 4. **Critic Chain** — Reviews the report, scores it, and provides actionable feedback.
 
-The system is built with **LangChain**, uses **GPT-4o-mini** as its LLM backbone, and offers both a **CLI interface** (`pipeline.py`) and a rich **Streamlit web UI** (`app.py`).
+The system is built with **LangChain**, uses **Mistral Small** as its LLM backbone, and offers both a **CLI interface** (`pipeline.py`) and a rich **Streamlit web UI** (`app.py`).
 
 ---
 
@@ -48,22 +48,22 @@ The system is built with **LangChain**, uses **GPT-4o-mini** as its LLM backbone
                              │
                     ┌────────▼────────┐
                     │  Search Agent   │  ← Tavily Web Search
-                    │  (GPT-4o-mini)  │
+                    │  (Mistral Small) │
                     └────────┬────────┘
                              │
                     ┌────────▼────────┐
                     │  Reader Agent   │  ← URL Scraping (BeautifulSoup)
-                    │  (GPT-4o-mini)  │
+                    │  (Mistral Small) │
                     └────────┬────────┘
                              │
                     ┌────────▼────────┐
                     │  Writer Chain   │  ← Synthesises → Structured Report
-                    │  (GPT-4o-mini)  │
+                    │  (Mistral Small) │
                     └────────┬────────┘
                              │
                     ┌────────▼────────┐
                     │  Critic Chain   │  ← Evaluates & Scores Report
-                    │  (GPT-4o-mini)  │
+                    │  (Mistral Small) │
                     └────────┬────────┘
                              │
                     ┌────────▼────────┐
@@ -76,10 +76,10 @@ The system is built with **LangChain**, uses **GPT-4o-mini** as its LLM backbone
 
 | Component | Type | Model | Purpose |
 |---|---|---|---|
-| **Search Agent** | LangChain Agent | GPT-4o-mini | Invokes `web_search` tool to find recent info |
-| **Reader Agent** | LangChain Agent | GPT-4o-mini | Invokes `scrape_url` tool to extract deep content |
-| **Writer Chain** | LCEL Chain | GPT-4o-mini | Drafts a structured research report |
-| **Critic Chain** | LCEL Chain | GPT-4o-mini | Scores and reviews the report |
+| **Search Agent** | LangChain Agent | Mistral Small | Invokes `web_search` tool to find recent info |
+| **Reader Agent** | LangChain Agent | Mistral Small | Invokes `scrape_url` tool to extract deep content |
+| **Writer Chain** | LCEL Chain | Mistral Small | Drafts a structured research report |
+| **Critic Chain** | LCEL Chain | Mistral Small | Scores and reviews the report |
 
 ---
 
@@ -156,13 +156,13 @@ researchmind/
 | Library | Purpose |
 |---|---|
 | [LangChain](https://github.com/langchain-ai/langchain) | Agent orchestration, tool binding, LCEL chains |
-| [LangChain-OpenAI](https://python.langchain.com/docs/integrations/llms/openai/) | GPT-4o-mini integration |
+| [LangChain-MistralAI](https://python.langchain.com/docs/integrations/llms/mistralai/) | Mistral Small integration |
 | [Tavily Python](https://docs.tavily.com/) | High-quality web search API |
 | [BeautifulSoup4](https://www.crummy.com/software/BeautifulSoup/) | HTML parsing and content extraction |
 | [Streamlit](https://streamlit.io/) | Interactive web UI |
 | [python-dotenv](https://github.com/theskumar/python-dotenv) | Environment variable management |
 | [Rich](https://github.com/Textualize/rich) | Beautiful terminal output |
-| [tiktoken](https://github.com/openai/tiktoken) | Token counting (OpenAI) |
+| [tiktoken](https://github.com/openai/tiktoken) | Token counting |
 | [tenacity](https://github.com/jd/tenacity) | Retry logic for robustness |
 | [Pydantic](https://docs.pydantic.dev/) | Typing and validation |
 | [aiohttp](https://docs.aiohttp.org/) | Async HTTP support |
@@ -194,7 +194,7 @@ TAVILY_API_KEY=tvly-...                # Required: Your Tavily API key
 You can also adjust the LLM model and temperature in `agents.py`:
 
 ```python
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatMistralAI(model="mistral-small-latest", temperature=0)
 ```
 
 ---
@@ -230,7 +230,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ## 🙏 Acknowledgements
 
 - [LangChain](https://github.com/langchain-ai/langchain) for the incredible agent framework
-- [OpenAI](https://openai.com/) for GPT-4o-mini
+- [Mistral AI](https://mistral.ai/) for the Mistral Small LLM
 - [Tavily](https://tavily.com/) for the search API
 - [Streamlit](https://streamlit.io/) for making beautiful data apps easy
 
