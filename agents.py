@@ -15,6 +15,11 @@ if not dotenv_path.exists():
     dotenv_path = Path(find_dotenv(usecwd=True)) if find_dotenv(usecwd=True) else dotenv_path
 load_dotenv(dotenv_path)
 
+print("ENV FILE EXISTS:", dotenv_path.exists())
+print("ENV FILE PATH:", dotenv_path)
+print("MISTRAL KEY FOUND:", bool(os.getenv("MISTRALAI_API_KEY")))
+print("MISTRAL KEY LENGTH:", len(os.getenv("MISTRALAI_API_KEY", "")))
+
 mistral_api_key = os.getenv("MISTRALAI_API_KEY")
 
 
