@@ -200,6 +200,10 @@ The Streamlit UI features a custom dark theme with:
 - Clean **report and feedback panels**
 
 ---
+## Snapshots
+<img width="1920" height="1080" alt="Screenshot 2026-07-22 000233" src="https://github.com/user-attachments/assets/f8bf2a05-1762-455d-8a72-d937f4ab496a" />
+<img width="1920" height="1080" alt="Screenshot 2026-07-22 000258" src="https://github.com/user-attachments/assets/fc040ee9-019a-43aa-899d-783bf245a683" />
+
 
 ## 🔮 Future Improvements
 
